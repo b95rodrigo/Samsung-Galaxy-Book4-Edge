@@ -1,14 +1,14 @@
-# How to install Windows ADK
+# Como instalar o Windows ADK
 
-1. Navigate to the [Download and install the Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install) website.
+1. Acesse o site [Baixar e instalar o Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install).
 
-2. Download only the *Windows ADK* (*Windows PE add-on* is not needed).  
-    <sup>Please ignore that I reused the picture where I included the PE add-on in the red rectangle.</sup>
+2. Baixe apenas o *Windows ADK* (o *complemento do Windows PE* não é necessário).  
+    <sup>Desconsidere o fato de eu ter reutilizado a imagem em que incluí o complemento do PE no retângulo vermelho.</sup>
 
     [<img src="./images/windows_adk/Download.png" width="50%" />](./images/windows_adk/Download.png)
 
-3. Start the Windows ADK setup (adksetup.exe), use the default settings,  
-    and install only the *Deployment Tools* feature in the fourth step.
+3. Inicie o instalador do Windows ADK (adksetup.exe), utilize as configurações padrão  
+    e instale apenas o recurso *Deployment Tools* (Ferramentas de Implantação) na quarta etapa.
 
     [<img src="./images/windows_adk/Step_1.png" width="40%" />](./images/windows_adk/Step_1.png)
     [<img src="./images/windows_adk/Step_2.png" width="40%" />](./images/windows_adk/Step_2.png)
@@ -16,8 +16,8 @@
     [<img src="./images/windows_adk/Step_4.png" width="40%" />](./images/windows_adk/Step_4.png)
     [<img src="./images/windows_adk/Step_5.png" width="40%" />](./images/windows_adk/Step_5.png)
 
-4. The installation is finished at this point, but you can verify that everything went well by
-    checking if the `dism.exe` exists in the right place, assuming you installed Windows ADK to the default path.
+4. A instalação está concluída, mas você pode verificar se tudo ocorreu corretamente
+    conferindo se o arquivo `dism.exe` existe no local correto, supondo que o Windows ADK tenha sido instalado no caminho padrão.
 
     ```
     C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Deployment Tools\amd64\DISM\dism.exe

@@ -1,58 +1,58 @@
 # Samsung Galaxy Book4 Edge
 
-This elaborate tutorial guides you through the torturous process of installing the Windows operating system on a [Samsung Galaxy Book4 Edge](https://www.samsung.com/us/computing/galaxy-books/galaxy-book4-edge/) with the [Snapdragon X Plus](https://www.qualcomm.com/products/mobile/snapdragon/laptops-and-tablets/snapdragon-x-plus) (X1P-42-100) central processing unit. This tutorial is probably also applicable to similiar devices with an ARM64 architecture cpu.
+Este tutorial detalhado orienta você pelo trabalhoso processo de instalação do sistema operacional Windows em um [Samsung Galaxy Book4 Edge](https://www.samsung.com/us/computing/galaxy-books/galaxy-book4-edge/) equipado com o processador [Snapdragon X Plus](https://www.qualcomm.com/products/mobile/snapdragon/laptops-and-tablets/snapdragon-x-plus) (X1P-42-100). Este tutorial provavelmente também se aplica a dispositivos semelhantes com processadores de arquitetura ARM64.
 
 > [!IMPORTANT]  
-> If you are looking for the previous edition of this tutorial, or in other words, the first edition,
-> which required two USB flash drives and a WinPE setup, then switch to the [winpe branch](../../tree/winpe).
+> Se você estiver procurando a edição anterior deste tutorial, ou seja, a primeira edição,
+> que exigia dois pendrives e uma configuração do WinPE, acesse a [branch winpe](../../tree/winpe).
 
-> THIS TUTORIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A  PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THIS TUTORIAL OR THE USE OR OTHER DEALINGS IN THIS TUTORIAL.
+> ESTE TUTORIAL É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU IMPLÍCITA, INCLUINDO, SEM LIMITAÇÃO, AS GARANTIAS DE COMERCIABILIDADE, ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA E NÃO VIOLAÇÃO DE DIREITOS. EM NENHUMA CIRCUNSTÂNCIA OS AUTORES OU TITULARES DOS DIREITOS AUTORAIS SERÃO RESPONSÁVEIS POR QUALQUER RECLAMAÇÃO, DANO OU OUTRA RESPONSABILIDADE, SEJA EM AÇÃO CONTRATUAL, EXTRACONTRATUAL OU DE OUTRA NATUREZA, DECORRENTE DESTE TUTORIAL, DE SEU USO OU DE OUTRAS INTERAÇÕES COM ELE, OU A ELES RELACIONADA.
 
-## Requirements
+## Requisitos
 
-- A working computer with Windows, or a virtual machine with Windows
+- Um computador funcional com Windows ou uma máquina virtual com Windows
 
-- 1x USB flash drive with at least 8 GB capacity
+- 1 pendrive com capacidade mínima de 8 GB
 
-- [Installation media for Windows](WINDOWS.md)
+- [Mídia de instalação do Windows](WINDOWS.md)
 
-- [Driver Pack for Windows](DRIVERS.md)
+- [Pacote de drivers para Windows](DRIVERS.md)
 
 - [Windows Assessment and Deployment Kit](ADK.md) (Windows ADK)  
 
-- [Rufus](https://rufus.ie/en/) to create a bootable USB flash drive  
-    <sup>This is optional, and [Ventoy](https://www.ventoy.net/en/index.html) does **not** work</sup>
+- [Rufus](https://rufus.ie/en/) para criar um pendrive inicializável  
+    <sup>Isso é opcional, e o [Ventoy](https://www.ventoy.net/en/index.html) **não** funciona</sup>
 
 > [!CAUTION]  
-> You must be able to plug your USB flash drive to the USB-C slot on the left side of the device. You can use a USB-A to USB-C adapter for this. It will not work with the USB-A slot on the right side of the laptop (though you can get around the initial driver issue window by installing literally any driver, but this is very broken and not recommended).
+> Você precisa conseguir conectar o pendrive à porta USB-C localizada no lado esquerdo do dispositivo. Para isso, é possível utilizar um adaptador USB-A para USB-C. A porta USB-A localizada no lado direito do notebook não funcionará (embora seja possível contornar a janela inicial de problemas com drivers instalando literalmente qualquer driver, esse procedimento apresenta sérios problemas e não é recomendado).
 
-## Create a bootable USB flash drive
+## Criar um pendrive inicializável
 
 > [!TIP]  
-> I created a Batch script to automate this entire process. It adds the drivers to both `boot.wim`, and to every Windows image inside `install.wim`. If you installed [7-Zip](https://www.7-zip.org) to the default directory, then it will also extract the files from your source ISO too. Further information can be found in the [SCRIPT.md](SCRIPT.md) document.
+> Criei um script Batch para automatizar todo este processo. Ele adiciona os drivers ao arquivo `boot.wim` e a todas as imagens do Windows dentro de `install.wim`. Se você instalou o [7-Zip](https://www.7-zip.org) no diretório padrão, ele também extrairá os arquivos da ISO de origem. Mais informações podem ser encontradas no documento [SCRIPT.md](SCRIPT.md).
 
-1. Create the directory `C:\WinIso`  
-    <sup>The location does *not* matter, but you need at least 20 GB of free space</sup>
+1. Crie o diretório `C:\WinIso`  
+    <sup>O local *não* importa, mas você precisa de pelo menos 20 GB de espaço livre</sup>
 
-2. Create the subdirectories `DriverPack`, `Setup`, `Mount` inside `C:\WinIso`
+2. Crie os subdiretórios `DriverPack`, `Setup` e `Mount` dentro de `C:\WinIso`
 
-3. Copy the contents of your [Driver Pack](DRIVERS.md) to `C:\WinIso\DriverPack`  
-    <sup>The directory layout inside the subdirectory does not matter</sup>
+3. Copie o conteúdo do seu [pacote de drivers](DRIVERS.md) para `C:\WinIso\DriverPack`  
+    <sup>A estrutura de diretórios dentro desse subdiretório não importa</sup>
 
-4. Copy the contents of your [Windows ISO](WINDOWS.md) to `C:\WinIso\Setup`  
-    <sup>Inside the subdirectory you should have `sources\install.wim` for example</sup>
+4. Copie o conteúdo da sua [ISO do Windows](WINDOWS.md) para `C:\WinIso\Setup`  
+    <sup>Dentro do subdiretório, você deverá encontrar, por exemplo, `sources\install.wim`</sup>
 
-5. Start `Deployment and Imaging Tools Environment` as Administrator  
-    <sup>You should be able to find it in your start menu</sup>
+5. Inicie `Deployment and Imaging Tools Environment` (Ambiente de Ferramentas de Implantação e Imagem) como administrador  
+    <sup>Você deverá encontrá-lo no menu Iniciar</sup>
 
-    [<img src="./images/windows_adk/RunAsAdmin.png" width="50%" />](./images/windows_adk/RunAsAdmin.png)
+    [<img src="./images/windows_adk/RunAsAdmin.png" width="50%"/>](./images/windows_adk/RunAsAdmin.png)
 
-    If you struggle to find this shortcut, you may run the command behind it:
+    Se tiver dificuldade para encontrar esse atalho, execute o comando correspondente:
     ```bat
     cmd.exe /k "C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Deployment Tools\DandISetEnv.bat" 
     ```
 
-6. Add your drivers to the Windows Setup image inside `sources\boot.wim` at index 2
+6. Adicione os drivers à imagem de instalação do Windows dentro de `sources\boot.wim`, no índice 2
 
     ```bat
     dism /Mount-Wim /WimFile:"C:\WinIso\Setup\sources\boot.wim" /Index:2 /MountDir:"C:\WinIso\Mount"
@@ -62,14 +62,14 @@ This elaborate tutorial guides you through the torturous process of installing t
     dism /Unmount-Wim /MountDir:"C:\WinIso\Mount" /Commit
     ```
 
-7. Check the Windows image indices inside `sources\install.wim`  
-    <sup>You need the index for the next step</sup>
+7. Verifique os índices das imagens do Windows dentro de `sources\install.wim`  
+    <sup>Você precisará do índice para a próxima etapa</sup>
     
     ```bat
     dism /Get-WimInfo /WimFile:"C:\WinIso\Setup\sources\install.wim"
     ```
 
-    This command should yield output in this form:
+    Esse comando deverá retornar uma saída semelhante a esta:
 
     ```
     Index : 1
@@ -78,10 +78,10 @@ This elaborate tutorial guides you through the torturous process of installing t
     Size : 20.666.349.645 bytes
     ```
 
-8. Add your drivers to the Windows images inside `sources\install.wim`  
-    <sup>You can add drivers to every index, there is no limitation</sup>
+8. Adicione os drivers às imagens do Windows dentro de `sources\install.wim`  
+    <sup>Você pode adicionar drivers a todos os índices, sem limitação</sup>
 
-    Make sure to replace `/Index:1` with the Windows image index you want to update.
+    Certifique-se de substituir `/Index:1` pelo índice da imagem do Windows que deseja atualizar.
 
     ```bat
     dism /Mount-Wim /WimFile:"C:\WinIso\Setup\sources\install.wim" /Index:1 /MountDir:"C:\WinIso\Mount"
@@ -91,11 +91,11 @@ This elaborate tutorial guides you through the torturous process of installing t
     dism /Unmount-Wim /MountDir:"C:\WinIso\Mount" /Commit
     ```
 
-9. Split your `sources\install.wim` to multiple `sources\install<N>.swm` files  
-    <sup>Adding drivers to the install.wim can easily exceed the 4 GB file size limit of FAT32</sup>
+9. Divida o arquivo `sources\install.wim` em vários arquivos `sources\install<N>.swm`  
+    <sup>Adicionar drivers ao install.wim pode facilmente ultrapassar o limite de 4 GB por arquivo do FAT32</sup>
 
-    You should also delete the original `install.wim` after this operation, because it will end up
-    in the final image, if you don't.
+    Você também deverá excluir o arquivo `install.wim` original após essa operação, pois, caso contrário,
+    ele será incluído na imagem final.
 
     ```bat
     dism /Split-Image /ImageFile:"C:\WinIso\Setup\sources\install.wim" /SWMFile:"C:\WinIso\Setup\sources\install.swm" /FileSize:3800
@@ -103,80 +103,80 @@ This elaborate tutorial guides you through the torturous process of installing t
     del /s "C:\WinIso\Setup\sources\install.wim"
     ```
 
-10. Rebuild the ISO
+10. Recrie a ISO
 
     ```bat
     oscdimg -u2 -b"C:\WinIso\Setup\boot\etfsboot.com" -h "C:\WinIso\Setup" "C:\WinIso\Windows.iso"
     ```
 
-11. Flash the ISO
+11. Grave a ISO
 
-    You are not required to use [Rufus](https://rufus.ie/en/), you can also try to manually flash your USB flash drive, by using diskpart and copying the files over. Read [this manual](MANUAL-FLASH.md) with the steps.
+    Não é obrigatório utilizar o [Rufus](https://rufus.ie/en/). Você também pode tentar gravar o pendrive manualmente, utilizando o diskpart e copiando os arquivos. Consulte [este manual](MANUAL-FLASH.md) para conhecer as etapas.
 
-    1. Open Rufus
-    2. Click on `SELECT` and open `C:\WinIso\Windows.iso`
-    3. Select `Standard Windows Installation` under *Image option*
-    4. Select `GPT` and `UEFI (non CSM)` under *Partition scheme* and *Target system*, respectively
-    5. Select `FAT32` under *File system*
-    6. Click on `START`
-    7. If a `Windows User Experience` option window shows up, then toggle the options to your desire, and continue by hitting `OK`
-    8. Click on `OK` in the confirmation window, if the correct USB flash drive was selected
-    9. Done
+    1. Abra o Rufus
+    2. Clique em `SELECT` (Selecionar) e abra `C:\WinIso\Windows.iso`
+    3. Selecione `Standard Windows Installation` (Instalação padrão do Windows) em *Image option* (Opção da imagem)
+    4. Selecione `GPT` e `UEFI (non CSM)` em *Partition scheme* (Esquema de partição) e *Target system* (Sistema de destino), respectivamente
+    5. Selecione `FAT32` em *File system* (Sistema de arquivos)
+    6. Clique em `START` (Iniciar)
+    7. Se aparecer uma janela de opções `Windows User Experience` (Experiência do usuário do Windows), ajuste as opções conforme sua preferência e prossiga clicando em `OK`
+    8. Clique em `OK` na janela de confirmação, caso o pendrive correto esteja selecionado
+    9. Concluído
 
-12. Done
+12. Concluído
 
-## Install Windows
+## Instalar o Windows
 
-1. Power off your target computer
+1. Desligue o computador de destino
 
-2. Plug in the USB flash drive, and other optional devices like a keyboard and mouse
+2. Conecte o pendrive e outros dispositivos opcionais, como teclado e mouse
 
 > [!CAUTION]  
-> You must be able to plug your USB flash drive to the USB-C slot on the left side of the device. You can use a USB-A to USB-C adapter for this. It will not work with the USB-A slot on the right side of the laptop (though you can get around the initial driver issue window by installing literally any driver, but this is very broken and not recommended).
+> Você precisa conseguir conectar o pendrive à porta USB-C localizada no lado esquerdo do dispositivo. Para isso, é possível utilizar um adaptador USB-A para USB-C. A porta USB-A localizada no lado direito do notebook não funcionará (embora seja possível contornar a janela inicial de problemas com drivers instalando literalmente qualquer driver, esse procedimento apresenta sérios problemas e não é recomendado).
 
-3. Power on the computer, and switch to the UEFI/BIOS menu by repeatedly hitting F2 when you see the Samsung boot logo
+3. Ligue o computador e acesse o menu UEFI/BIOS pressionando repetidamente a tecla F2 quando aparecer o logotipo de inicialização da Samsung
 
 > [!TIP]  
-> If your device keeps booting into Windows, then there are two ways to enter the UEFI menu:  
-> **1st Option: Turn of Fast Startup in Windows**
-> - Open a command line with Administrator
-> - Run `powercfg /h off` to disable hibernation feature
-> - Go to [step 1](#install-windows) above
+> Se o dispositivo continuar iniciando diretamente no Windows, existem duas maneiras de acessar o menu UEFI:  
+> **1ª opção: Desativar a Inicialização Rápida do Windows**
+> - Abra uma linha de comando como administrador
+> - Execute `powercfg /h off` para desativar o recurso de hibernação
+> - Volte à [etapa 1](#instalar-o-windows) acima
 >
-> **2nd Option: Reboot into troubleshooting menu**
-> - Open your start menu
-> - Click on the power icon
-> - Hold the `Shift` key and click on `Reboot`
-> - Wait until your device reboots into the blue troubleshooting menu.
-> - Use arrow keys to select `Troubleshoot` (*Reset your PC or see advanced options*) and then hit enter key.
-> - Select `Advanced options` and then hit enter key.
-> - Select `UEFI Firmware Settings` and then hit enter key.
-> - Hit enter again to reboot
+> **2ª opção: Reiniciar no menu de solução de problemas**
+> - Abra o menu Iniciar
+> - Clique no ícone de energia
+> - Mantenha a tecla `Shift` pressionada e clique em `Reboot` (Reiniciar)
+> - Aguarde até que o dispositivo reinicie no menu azul de solução de problemas.
+> - Utilize as teclas de seta para selecionar `Troubleshoot` (Solução de Problemas — *Restaurar o PC ou ver opções avançadas*) e pressione Enter.
+> - Selecione `Advanced options` (Opções avançadas) e pressione Enter.
+> - Selecione `UEFI Firmware Settings` (Configurações de Firmware UEFI) e pressione Enter.
+> - Pressione Enter novamente para reiniciar
 
-4. Once you're inside the UEFI menu, you should disable Secure Boot and boot the USB flash drive first:
+4. Uma vez no menu UEFI, desative a Inicialização Segura (Secure Boot) e configure o pendrive como primeira opção de inicialização:
 
-    - Switch to the `Boot` menu
-    - **Disable** Secure Boot Control
-    - Click on `Boot Device Priority >`
-    - Select your WinPE USB flash drive next to `Boot Option #1`
-    - Hit the *Save* button on the right side
-    - Confirm the changes by hitting *OK*
+    - Acesse o menu `Boot`
+    - **Desative** a opção Secure Boot Control
+    - Clique em `Boot Device Priority >`
+    - Selecione seu pendrive WinPE ao lado de `Boot Option #1`
+    - Clique no botão *Save* (Salvar) à direita
+    - Confirme as alterações clicando em *OK*
 
-5. Your device should boot into the Windows Setup
+5. O dispositivo deverá iniciar o instalador do Windows
 
-6. If everything went well, then the Setup won't ask for further drivers and request you to select the language and keyboard layout
+6. Se tudo tiver ocorrido corretamente, o instalador não solicitará drivers adicionais e pedirá que você selecione o idioma e o layout do teclado
 
-7. In a newer version of the Setup, you should be able to switch back to the older version through a blue text link in the bottom left corner of the Setup window
+7. Em uma versão mais recente do instalador, deverá ser possível retornar à versão antiga por meio de um link de texto azul no canto inferior esquerdo da janela de instalação
 
-8. Continue through the Setup, and make sure to select the image/edition with preinstalled drivers
+8. Prossiga com a instalação e certifique-se de selecionar a imagem/edição com os drivers pré-instalados
 
-9. Done
+9. Concluído
 
-## Troubleshooting
+## Solução de problemas
 
-### Issues with `dism /Mount-Wim`
+### Problemas com `dism /Mount-Wim`
 
-If you run into trouble with the DISM commands, or you try to delete the *Mount* directory, but Windows refuses to do so, then run the commands below, to unmount the directory, and to run a clean up.
+Se encontrar problemas com os comandos DISM ou se tentar excluir o diretório *Mount*, mas o Windows impedir a exclusão, execute os comandos abaixo para desmontar o diretório e realizar uma limpeza.
 
 ```bat
 dism /Unmount-Wim /MountDir:"C:\WinIso\Mount" /Discard
@@ -184,13 +184,13 @@ dism /Unmount-Wim /MountDir:"C:\WinIso\Mount" /Discard
 dism /Cleanup-Wim
 ```
 
-### Do you have some other issue?
+### Está enfrentando algum outro problema?
 
-Create a new issue on GitHub and explain the problem. Maybe I can help you, and add the problem to this list.
+Crie uma nova issue no GitHub e explique o problema. Talvez eu possa ajudar e adicionar o problema a esta lista.
 
-## Credits
+## Créditos
 
-The information presented in this tutorial is primarily based on:
+As informações apresentadas neste tutorial são baseadas principalmente em:
 
-- [Acercandr0/Snapdragon-X-Windows-ARM-reinstall](https://github.com/Acercandr0/Snapdragon-X-Windows-ARM-reinstall) by [Acercandr0](https://github.com/Acercandr0)
-- [caccialdo/article.adoc](https://gist.github.com/caccialdo/3b0d0113489ecee456d94c1e9462d755) by [caccialdo](https://github.com/caccialdo), including the comments by other users below that Gist
+- [Acercandr0/Snapdragon-X-Windows-ARM-reinstall](https://github.com/Acercandr0/Snapdragon-X-Windows-ARM-reinstall), de [Acercandr0](https://github.com/Acercandr0)
+- [caccialdo/article.adoc](https://gist.github.com/caccialdo/3b0d0113489ecee456d94c1e9462d755), de [caccialdo](https://github.com/caccialdo), incluindo os comentários de outros usuários abaixo desse Gist

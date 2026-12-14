@@ -1,82 +1,82 @@
-# Driver Pack for Windows
+# Pacote de drivers para Windows
 
-This document describes how to obtain a driver pack for your Samsung device, to create a bootable USB flash drive with drivers preinstalled later. I personally recommend grabbing the driver pack from the [Samsung website](#use-the-driver-pack-from-qualcomm), but it's also not going to hurt you, if you create an additional driver pack directly on the target machine before you reset Windows on it.
+Este documento descreve como obter um pacote de drivers para seu dispositivo Samsung, a fim de criar posteriormente um pendrive inicializável com os drivers pré-instalados. Recomendo obter o pacote de drivers no [site da Samsung](#usar-o-pacote-de-drivers-da-qualcomm), mas também vale a pena criar um pacote adicional diretamente no dispositivo de destino antes de restaurar o Windows.
 
-## How to find the model number of your device
+## Como encontrar o número do modelo do seu dispositivo
 
 > [!NOTE]  
-> This is not required if you want to create a manual driver pack.
+> Isso não é necessário se você quiser criar um pacote de drivers manualmente.
 
-- It's on the fine print on the back of your device, before the serial number.
+- O número está impresso em letras pequenas na parte traseira do dispositivo, antes do número de série.
 
-- On the device, in the `Samsung Settings` application, on the `About` page, at the very top next to **Model number**.
+- No dispositivo, no aplicativo `Samsung Settings`, na página `About` (Sobre), na parte superior, ao lado de **Model number** (Número do modelo).
 
     [<img src="./images/driver_pack/SamsungSettingsAboutPage.png" width="60%" />](./images/driver_pack/SamsungSettingsAboutPage.png)
 
-- On the device, in the `System Information` application (hit `CTRL+R`, type `msinfo32` and hit enter),  
-    on the `System Summary` page. There you can find the model number next to **BaseBoard Product**.
+- No dispositivo, no aplicativo `System Information` (Informações do Sistema), pressione `CTRL+R`, digite `msinfo32` e pressione Enter.  
+    Na página `System Summary` (Resumo do Sistema), você encontrará o número do modelo ao lado de **BaseBoard Product** (Produto da Placa Base).
 
     [<img src="./images/driver_pack/SystemInformation.png" width="60%" />](./images/driver_pack/SystemInformation.png)
 
-- On the device, in the UEFI (hit your `F2` key at device start), aka. BIOS, click on `More System Information` on the `SysInfo` page. 
-    There you can find the model number next to **BaseBoard Product**.
+- No dispositivo, na UEFI (pressione a tecla `F2` durante a inicialização), também conhecida como BIOS, clique em `More System Information` na página `SysInfo`.
+    Você encontrará o número do modelo ao lado de **BaseBoard Product**.
 
-## Use the driver pack from Qualcomm
+## Usar o pacote de drivers da Qualcomm
 
-1. Navigate to the [Samsung Galaxy Books Download Centre](https://www.samsung.com/global/galaxybooks-downloadcenter/) website.
+1. Acesse a [Central de Downloads dos Samsung Galaxy Books](https://www.samsung.com/global/galaxybooks-downloadcenter/).
 
-2. Switch to the country where you made the purchase at the top of the page.
+2. Na parte superior da página, selecione o país onde você comprou o dispositivo.
 
-    You might potentially **NOT** find your device, if the country does not match the origin of the device.
+    É possível que você **NÃO** encontre seu dispositivo se o país selecionado não corresponder à origem do aparelho.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_1.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_1.png)
 
-3. Select `Galaxy Book4 Edge` in the first dropdown selection,  
-    and the specific model of your device in the second dropdown box.
+3. Selecione `Galaxy Book4 Edge` na primeira lista suspensa  
+    e o modelo específico do seu dispositivo na segunda lista.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_2.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_2.png)
 
-4. Hit the button to select the device, and you should be redirected to the download page of your device.  
-    In my case, this was the device [NP750XQA-KB1DE](https://www.samsung.com/global/galaxybooks-downloadcenter/model/?modelCode=NP750XQA-KB1DE&siteCode=de).
+4. Clique no botão para selecionar o dispositivo. Você deverá ser redirecionado à página de downloads do seu modelo.  
+    No meu caso, o dispositivo era o [NP750XQA-KB1DE](https://www.samsung.com/global/galaxybooks-downloadcenter/model/?modelCode=NP750XQA-KB1DE&siteCode=de).
 
-5. Download the **Qualcomm - Windows Driver Pack** file.
+5. Baixe o arquivo **Qualcomm - Windows Driver Pack**.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_3.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_3.png)
 
 > [!CAUTION]  
-> Do **NOT** download the *PE DriverPack*. It is **NOT** going to work. Do not waste your time like I did.
+> **NÃO** baixe o *PE DriverPack*. Ele **NÃO** vai funcionar. Não perca seu tempo como eu perdi.
 
-6. Extract the drivers to `C:\WinIso\DriverPack`  
-    <sup>Create the directory, if does not exist</sup>
+6. Extraia os drivers para `C:\WinIso\DriverPack`  
+    <sup>Crie o diretório caso ele não exista</sup>
 
     [<img src="./images/driver_pack/Drivers.png" width="60%" />](./images/driver_pack/Drivers.png)
 
 > [!WARNING]  
-> You can use any directory path, but be aware that the instructions in the main tutorial assume the drivers can be found in `C:\WinIso\DriverPack`.
+> Você pode utilizar qualquer caminho de diretório, mas lembre-se de que as instruções do tutorial principal pressupõem que os drivers estejam em `C:\WinIso\DriverPack`.
 
-## Manually create a driver pack
+## Criar um pacote de drivers manualmente
 
-These instructions must be executed on the target machine prior to the installation, and it's only possible if you can start and operate Windows on it. On a brand new device you can simply skip through the regular Windows installation - you can still [use an offline account](https://ss64.com/nt/syntax-oobe.html) on Windows 11 Home where the `oobe\bypassnro` script was removed.
+Estas instruções devem ser executadas no dispositivo de destino antes da instalação e só são possíveis se você conseguir iniciar e utilizar o Windows nele. Em um dispositivo novo, basta avançar pela instalação padrão do Windows. Ainda é possível [utilizar uma conta offline](https://ss64.com/nt/syntax-oobe.html) no Windows 11 Home, do qual o script `oobe\bypassnro` foi removido.
 
-The *dism command* to export drivers found 340 drivers on my target device.
+O *comando dism* de exportação encontrou 340 drivers no meu dispositivo de destino.
 
-1. Open *Command Prompt* as Administrator.  
-    You can `Right-Click` on Start-Menu and click on `Terminal (Admin)`.
+1. Abra o *Prompt de Comando* como administrador.  
+    Você pode clicar com o botão direito no menu Iniciar e selecionar `Terminal (Admin)` (Terminal — Administrador).
 
     [<img src="./images/StartMenuTerminalAsAdmin.png" width="25%" />](./images/StartMenuTerminalAsAdmin.png)
 
-2. Create a folder for the drivers:
+2. Crie uma pasta para os drivers:
 
     ```bat
     mkdir C:\Drivers
     ```
 
-    You can use any directory path, but be aware that every instruction from now on assumes that the drivers can be found in `C:\Drivers`.
+    Você pode utilizar qualquer caminho de diretório, mas lembre-se de que todas as instruções a partir daqui pressupõem que os drivers estejam em `C:\Drivers`.
 
-3. Export the drivers to that folder:
+3. Exporte os drivers para essa pasta:
 
     ```bat
     dism /Online /Export-Driver /Destination:"C:\Drivers"
     ```
 
-4. Copy the drivers folder `C:\Drivers` to a backup location, this can also be located on an external hard drive or a USB flash drive.
+4. Copie a pasta de drivers `C:\Drivers` para um local de backup, que também pode estar em um disco rígido externo ou pendrive.

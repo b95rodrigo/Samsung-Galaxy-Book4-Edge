@@ -1,60 +1,60 @@
-# Windows 11 for Arm64
+# Windows 11 para ARM64
 
-This document lists websites where you can download an ISO for *Windows 11 for Arm64*, and how to extract files from the ISO.
+Este documento apresenta sites onde você pode baixar uma ISO do *Windows 11 para ARM64* e explica como extrair os arquivos da ISO.
 
-## Download a Windows.iso
+## Baixar uma ISO do Windows
 
 > [!TIP]  
-> If you don't know what ISO to use, then just use the ISO provided by Microsoft on their website. You can always upgrade the installed edition with a [generic edition key](https://github.com/dorian-osly/wgkl) (should also work during installation). If you are looking for Windows 11 IoT Enterprise, then use the ISO from archive.isdn.network.
+> Se você não sabe qual ISO utilizar, basta usar a ISO disponibilizada pela Microsoft em seu site. Você sempre pode atualizar a edição instalada com uma [chave genérica de edição](https://github.com/dorian-osly/wgkl) (isso também deve funcionar durante a instalação). Se estiver procurando o Windows 11 IoT Enterprise, utilize a ISO do archive.isdn.network.
 
 > [!NOTE]  
-> UUP dump does not provide an ISO file directly. You will receive a script that will build the ISO file for you, automatically. You can customize the script to a degree, for example, to integrate available updates.
+> O UUP dump não fornece diretamente um arquivo ISO. Você receberá um script que criará o arquivo ISO automaticamente. É possível personalizar o script até certo ponto, por exemplo, para integrar as atualizações disponíveis.
 
 > [!WARNING]  
-> Good luck with the UUP dump releases, because the Windows Setup always failed for me. If you really want to try out UUP dump, then make sure to edit the included `ConvertConfig.ini`. You have to set `wim2swm=1`, `UpdtBootFiles=1`, and `vwim2swm=1` to make the final ISO compatible with a FAT32 USB flash drive, and to use the new UEFI CA 2023 boot files (see KB5053484).
+> Boa sorte com as versões do UUP dump, pois o instalador do Windows sempre falhou nos meus testes. Se realmente quiser experimentar o UUP dump, certifique-se de editar o arquivo `ConvertConfig.ini` incluído. Defina `wim2swm=1`, `UpdtBootFiles=1` e `vwim2swm=1` para tornar a ISO final compatível com um pendrive FAT32 e utilizar os novos arquivos de inicialização UEFI CA 2023 (consulte KB5053484).
 
 > [!TIP]  
-> You can use the *UUP dump* script to automatically install drivers. Edit the included `ConvertConfig.ini` and set `AddDrivers=1`. Create the subdirectory `Drivers\ALL` and then copy the contents of your driver pack there.
+> Você pode utilizar o script do *UUP dump* para instalar drivers automaticamente. Edite o arquivo `ConvertConfig.ini` incluído e defina `AddDrivers=1`. Crie o subdiretório `Drivers\ALL` e copie o conteúdo do seu pacote de drivers para ele.
 
-- [Microsoft: Download Windows 11 for Arm-based PCs](https://www.microsoft.com/en-gb/software-download/windows11arm64)  
-    <sup>Official download from Microsoft for Windows 11 Arm64.</sup>
+- [Microsoft: Baixar o Windows 11 para computadores baseados em ARM](https://www.microsoft.com/en-gb/software-download/windows11arm64)  
+    <sup>Download oficial do Windows 11 ARM64 pela Microsoft.</sup>
 
-- [UUP dump: Latest Public Release build](https://uupdump.net/fetchupd.php?arch=arm64&ring=retail)  
-    <sup>Latest updated build for regular users.</sup>
+- [UUP dump: Build mais recente da versão pública](https://uupdump.net/fetchupd.php?arch=arm64&ring=retail)  
+    <sup>Build atualizada mais recente para usuários comuns.</sup>
 
-- [UUP dump: Latest Release Preview build](https://uupdump.net/fetchupd.php?arch=arm64&ring=rp)  
-    <sup>Reliable builds for previewing the next release. Ideal for trying out upcoming releases.</sup>
+- [UUP dump: Build mais recente do canal Release Preview](https://uupdump.net/fetchupd.php?arch=arm64&ring=rp)  
+    <sup>Builds confiáveis para experimentar antecipadamente a próxima versão. Ideais para testar lançamentos futuros.</sup>
 
-- [UUP dump: Latest Beta Channel build](https://uupdump.net/fetchupd.php?arch=arm64&ring=wis)  
-    <sup>Reliable builds with most upcoming features available. Ideal for early adopters.</sup>
+- [UUP dump: Build mais recente do canal Beta](https://uupdump.net/fetchupd.php?arch=arm64&ring=wis)  
+    <sup>Builds confiáveis com a maioria dos recursos futuros disponíveis. Ideais para quem deseja adotá-los antecipadamente.</sup>
 
-- [UUP dump: Latest Dev Channel build](https://uupdump.net/fetchupd.php?arch=arm64&ring=wif)  
-    <sup>Somewhat unreliable builds with new ideas and long lead features. Ideal for enthusiasts.</sup>
+- [UUP dump: Build mais recente do canal Dev](https://uupdump.net/fetchupd.php?arch=arm64&ring=wif)  
+    <sup>Builds um pouco menos confiáveis, com novas ideias e recursos previstos para o longo prazo. Ideais para entusiastas.</sup>
 
-- [UUP dump: Latest Canary Channel build](https://uupdump.net/fetchupd.php?arch=arm64&ring=canary)  
-    <sup>Somewhat unstable builds with latest platform changes and early features. Ideal for highly technical users.</sup>
+- [UUP dump: Build mais recente do canal Canary](https://uupdump.net/fetchupd.php?arch=arm64&ring=canary)  
+    <sup>Builds um pouco instáveis, com as alterações mais recentes da plataforma e recursos em estágio inicial. Ideais para usuários altamente técnicos.</sup>
 
 - [archive.isdn.network](https://archive.isdn.network/artifacts/)  
-    <sup>Here you can find the Windows 11 IoT Enterprise LTSC 2024 for Arm64, and other *.iso files.</sup>
+    <sup>Aqui você encontra o Windows 11 IoT Enterprise LTSC 2024 para ARM64 e outros arquivos *.iso.</sup>
 
 - [macOS: CrystalFetch](https://github.com/TuringSoftware/CrystalFetch)  
-    <sup>macOS UI for creating Windows installer ISO from UUPDump.</sup>
+    <sup>Interface gráfica para macOS que permite criar uma ISO de instalação do Windows a partir do UUPDump.</sup>
 
-## Extract files from a Windows.iso
+## Extrair os arquivos de uma ISO do Windows
 
-- Using Windows Explorer:
+- Utilizando o Explorador de Arquivos do Windows:
 
-    1. Mount your Windows.iso using Windows Explorer.
+    1. Monte o arquivo Windows.iso utilizando o Explorador de Arquivos.
 
-        You can right-click on your ISO file, and select `Open with > Windows Explorer` in the context menu.
+        Você pode clicar com o botão direito no arquivo ISO e selecionar `Open with > Windows Explorer` (Abrir com > Windows Explorer) no menu de contexto.
 
-    2. Copy all files from the mounted drive to the target directory.
+    2. Copie todos os arquivos da unidade montada para o diretório de destino.
 
-- Using [7-Zip](https://www.7-zip.org):
+- Utilizando o [7-Zip](https://www.7-zip.org):
 
-    1. Open your Windows.iso using 7-Zip File Manager.
+    1. Abra o arquivo Windows.iso utilizando o Gerenciador de Arquivos do 7-Zip.
 
-        You can right-click on your ISO file, and select `Open with > 7-Zip File Manager` in the context menu.  
-        You can also use `7-Zip > Open archive` or `7-Zip > Extract files...`.
+        Você pode clicar com o botão direito no arquivo ISO e selecionar `Open with > 7-Zip File Manager` no menu de contexto.  
+        Você também pode utilizar `7-Zip > Open archive` (Abrir arquivo) ou `7-Zip > Extract files...` (Extrair arquivos...).
     
-    2. Extract the files to the target directory.
+    2. Extraia os arquivos para o diretório de destino.

@@ -1,15 +1,15 @@
-# How to manually flash Windows.iso
+# Como gravar manualmente o Windows.iso
 
-This document describes how to manually format your USB flash drive, to copy the contents of a Windows.iso to it.
+Este documento descreve como formatar manualmente seu pendrive para copiar o conteúdo de um arquivo Windows.iso para ele.
 
-## Format your USB flash drive
+## Formatar o pendrive
 
-1. Open *Command Prompt* as Administrator.  
-    You can `Right-Click` on Start-Menu and click on `Terminal (Admin)`.
+1. Abra o *Prompt de Comando* como administrador.  
+    Você pode clicar com o botão direito no menu Iniciar e selecionar `Terminal (Admin)` (Terminal — Administrador).
 
     [<img src="./images/StartMenuTerminalAsAdmin.png" width="25%" />](./images/StartMenuTerminalAsAdmin.png)
 
-2. Format your USB flash drive manually
+2. Formate o pendrive manualmente:
 
     ```bat
     diskpart
@@ -24,41 +24,41 @@ This document describes how to manually format your USB flash drive, to copy the
     ```
 
 > [!IMPORTANT]  
-> Use `create partition primary size=30000` above, if your USB flash drive capacity is over 32 GB.
+> Utilize `create partition primary size=30000` acima se a capacidade do seu pendrive for superior a 32 GB.
 
 > [!CAUTION]  
-> The second command `list disk` is going to show you the available disks on your device, and you must to select the USB flash drive disk in the next command, e.g. `select disk 3`.
+> O segundo comando, `list disk`, exibirá os discos disponíveis no dispositivo. Você deverá selecionar o disco correspondente ao pendrive no próximo comando, por exemplo, `select disk 3`.
 
-## Copy files to your USB flash drive
+## Copiar os arquivos para o pendrive
 
 > [!IMPORTANT]  
-> The FAT32 file system can only store files with up to 4 GB in size. If you follow the main tutorial, then you should be clear to continue, because we've split the `sources\install.wim` file beforehand.
+> O sistema de arquivos FAT32 só permite armazenar arquivos de até 4 GB. Se você seguiu o tutorial principal, poderá continuar, pois o arquivo `sources\install.wim` já foi dividido anteriormente.
 
 > [!TIP]  
-> Your USB flash drive will be mounted as `X:\`, if you ran the commands above.
+> Seu pendrive será montado como `X:\` se você tiver executado os comandos acima.
 
-### From a directory
+### A partir de um diretório
 
-1. Open your directory with the ISO files.  
-    <sup>If you follow the main tutorial, they will be in `C:\WinIso\Setup`</sup>
+1. Abra o diretório que contém os arquivos da ISO.  
+    <sup>Se você seguiu o tutorial principal, eles estarão em `C:\WinIso\Setup`</sup>
 
-2. Copy all files from that directory to your USB flash drive.
+2. Copie todos os arquivos desse diretório para o pendrive.
 
-### From an ISO
+### A partir de uma ISO
 
-- Using Windows Explorer:
+- Utilizando o Explorador de Arquivos do Windows:
 
-    1. Mount your Windows.iso using Windows Explorer.
+    1. Monte o arquivo Windows.iso utilizando o Explorador de Arquivos.
 
-        You can right-click on your ISO file, and select `Open with > Windows Explorer` in the context menu.
+        Você pode clicar com o botão direito no arquivo ISO e selecionar `Open with > Windows Explorer` (Abrir com > Windows Explorer) no menu de contexto.
 
-    2. Copy all files from the mounted drive to your USB flash drive.
+    2. Copie todos os arquivos da unidade montada para o pendrive.
 
-- Using [7-Zip](https://www.7-zip.org):
+- Utilizando o [7-Zip](https://www.7-zip.org):
 
-    1. Open your Windows.iso using 7-Zip File Manager.
+    1. Abra o arquivo Windows.iso utilizando o Gerenciador de Arquivos do 7-Zip.
 
-        You can right-click on your ISO file, and select `Open with > 7-Zip File Manager` in the context menu.  
-        You can also use `7-Zip > Open archive` or `7-Zip > Extract files...`.
+        Você pode clicar com o botão direito no arquivo ISO e selecionar `Open with > 7-Zip File Manager` no menu de contexto.  
+        Você também pode utilizar `7-Zip > Open archive` (Abrir arquivo) ou `7-Zip > Extract files...` (Extrair arquivos...).
     
-    2. Extract the files to your USB flash drive.
+    2. Extraia os arquivos para o pendrive.

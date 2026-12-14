@@ -1,58 +1,58 @@
-# Rebuild Windows.iso with Driver Pack
+# Recriar o Windows.iso com o pacote de drivers
 
-This document describes the usage of the included [rebuild-iso-with-drivers.cmd](rebuild-iso-with-drivers.cmd) Batch script to rebuild a Windows.iso with preinstalled drivers, and then how to flash it to your USB flash drive.
+Este documento descreve como utilizar o script Batch [rebuild-iso-with-drivers.cmd](rebuild-iso-with-drivers.cmd) incluído para recriar um arquivo Windows.iso com drivers pré-instalados e, em seguida, gravá-lo em um pendrive.
 
 > [!TIP]  
-> If you have [7-Zip](https://www.7-zip.org) installed, you can also let the script extract the files, by placing your ISO into the root directory, next to the script: `C:\WinIso\Source.iso`. Then you don't have to extract the ISO yourself. Be aware that the script will delete the `Setup` subdirectory first.
+> Se você tiver o [7-Zip](https://www.7-zip.org) instalado, também poderá deixar que o script extraia os arquivos, colocando a ISO no diretório raiz, ao lado do script: `C:\WinIso\Source.iso`. Assim, não será necessário extrair a ISO manualmente. Observe que o script excluirá primeiro o subdiretório `Setup`.
 
-## Create a bootable USB flash drive
+## Criar um pendrive inicializável
 
-1. Create the directory `C:\WinIso`  
-    <sup>The location does *not* matter, but you need at least 20 GB of free space</sup>
+1. Crie o diretório `C:\WinIso`  
+    <sup>O local *não* importa, mas você precisa de pelo menos 20 GB de espaço livre</sup>
 
-2. Create the subdirectories `DriverPack`, `Setup` inside `C:\WinIso`
+2. Crie os subdiretórios `DriverPack` e `Setup` dentro de `C:\WinIso`
 
-3. Copy the contents of your [Driver Pack](DRIVERS.md) to `C:\WinIso\DriverPack`  
-    <sup>The directory layout inside the subdirectory does not matter</sup>
+3. Copie o conteúdo do seu [pacote de drivers](DRIVERS.md) para `C:\WinIso\DriverPack`  
+    <sup>A estrutura de diretórios dentro desse subdiretório não importa</sup>
 
-4. Copy the contents of your [Windows ISO](WINDOWS.md) to `C:\WinIso\Setup`  
-    <sup>Inside the subdirectory you should have `sources\install.wim` for example</sup>
+4. Copie o conteúdo da sua [ISO do Windows](WINDOWS.md) para `C:\WinIso\Setup`  
+    <sup>Dentro do subdiretório, você deverá encontrar, por exemplo, `sources\install.wim`</sup>
 
-5. Copy [rebuild-iso-with-drivers.cmd](rebuild-iso-with-drivers.cmd) to `C:\WinIso`
+5. Copie [rebuild-iso-with-drivers.cmd](rebuild-iso-with-drivers.cmd) para `C:\WinIso`
 
-6. Start `Deployment and Imaging Tools Environment` as Administrator  
-    <sup>You should be able to find it in your start menu</sup>
+6. Inicie `Deployment and Imaging Tools Environment` (Ambiente de Ferramentas de Implantação e Imagem) como administrador  
+    <sup>Você deverá encontrá-lo no menu Iniciar</sup>
 
     [<img src="./images/windows_adk/RunAsAdmin.png" width="50%" />](./images/windows_adk/RunAsAdmin.png)
 
-    If you struggle to find this shortcut, you may run the command behind it:
+    Se tiver dificuldade para encontrar esse atalho, execute o comando correspondente:
     ```bat
     cmd.exe /k "C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Deployment Tools\DandISetEnv.bat" 
     ```
 
-7. Switch to `C:\WinIso`
+7. Acesse `C:\WinIso`
 
     ```bat
     cd /d C:\WinIso
     ```
 
-8. Run `rebuild-iso-with-drivers.cmd` and wait until its finished
+8. Execute `rebuild-iso-with-drivers.cmd` e aguarde a conclusão
 
 > [!CAUTION]  
-> If the script fails, you should definitely recreate the `Setup` subdirectory for a clean rebuild. This is not necessary if you use a `Source.iso` along with `7-Zip`.
+> Se o script falhar, recrie o subdiretório `Setup` para realizar uma reconstrução limpa. Isso não é necessário se você utilizar `Source.iso` em conjunto com o `7-Zip`.
 
-9. Flash the ISO
+9. Grave a ISO
 
-    You are not required to use [Rufus](https://rufus.ie/en/), you can also try to manually flash your USB flash drive, by using diskpart and copying the files over. Read [this manual](MANUAL-FLASH.md) with the steps.
+    Não é obrigatório utilizar o [Rufus](https://rufus.ie/en/). Você também pode tentar gravar o pendrive manualmente, utilizando o diskpart e copiando os arquivos. Consulte [este manual](MANUAL-FLASH.md) para conhecer as etapas.
 
-    1. Open Rufus
-    2. Click on `SELECT` and open `C:\WinIso\Windows.iso`
-    3. Select `Standard Windows Installation` under *Image option*
-    4. Select `GPT` and `UEFI (non CSM)` under *Partition scheme* and *Target system*, respectively
-    5. Select `FAT32` under *File system*
-    6. Click on `START`
-    7. If a `Windows User Experience` option window shows up, then toggle the options to your desire, and continue by hitting `OK`
-    8. Click on `OK` in the confirmation window, if the correct USB flash drive was selected
-    9. Done
+    1. Abra o Rufus
+    2. Clique em `SELECT` (Selecionar) e abra `C:\WinIso\Windows.iso`
+    3. Selecione `Standard Windows Installation` (Instalação padrão do Windows) em *Image option* (Opção da imagem)
+    4. Selecione `GPT` e `UEFI (non CSM)` em *Partition scheme* (Esquema de partição) e *Target system* (Sistema de destino), respectivamente
+    5. Selecione `FAT32` em *File system* (Sistema de arquivos)
+    6. Clique em `START` (Iniciar)
+    7. Se aparecer uma janela de opções `Windows User Experience` (Experiência do usuário do Windows), ajuste as opções conforme sua preferência e prossiga clicando em `OK`
+    8. Clique em `OK` na janela de confirmação, caso o pendrive correto esteja selecionado
+    9. Concluído
 
-10. Done, you can [install Windows](README.md#install-windows) now
+10. Concluído. Agora você pode [instalar o Windows](README.md#instalar-o-windows)
