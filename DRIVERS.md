@@ -1,6 +1,6 @@
-# Pacote de drivers para Windows
+# Pacote de drivers ARM64 — NP940XMA-KB1CA
 
-Este documento descreve como obter um pacote de drivers para seu dispositivo Samsung, a fim de criar posteriormente um pendrive inicializável com os drivers pré-instalados. Recomendo obter o pacote de drivers no [site da Samsung](#usar-o-pacote-de-drivers-da-qualcomm), mas também vale a pena criar um pacote adicional diretamente no dispositivo de destino antes de restaurar o Windows.
+Este documento descreve como obter um pacote de drivers para seu dispositivo Samsung, a fim de criar posteriormente um pendrive inicializável com os drivers pré-instalados. Priorize a exportação dos drivers do próprio notebook enquanto funciona e consulte o [site da Samsung](#usar-o-pacote-de-drivers-da-qualcomm) para obter o pacote oficial do SKU canadense.
 
 ## Como encontrar o número do modelo do seu dispositivo
 
@@ -13,7 +13,7 @@ Este documento descreve como obter um pacote de drivers para seu dispositivo Sam
 
     [<img src="./images/driver_pack/SamsungSettingsAboutPage.png" width="60%" />](./images/driver_pack/SamsungSettingsAboutPage.png)
 
-- No dispositivo, no aplicativo `System Information` (Informações do Sistema), pressione `CTRL+R`, digite `msinfo32` e pressione Enter.  
+- No dispositivo, no aplicativo `System Information` (Informações do Sistema), pressione `Win+R`, digite `msinfo32` e pressione Enter.  
     Na página `System Summary` (Resumo do Sistema), você encontrará o número do modelo ao lado de **BaseBoard Product** (Produto da Placa Base).
 
     [<img src="./images/driver_pack/SystemInformation.png" width="60%" />](./images/driver_pack/SystemInformation.png)
@@ -25,26 +25,26 @@ Este documento descreve como obter um pacote de drivers para seu dispositivo Sam
 
 1. Acesse a [Central de Downloads dos Samsung Galaxy Books](https://www.samsung.com/global/galaxybooks-downloadcenter/).
 
-2. Na parte superior da página, selecione o país onde você comprou o dispositivo.
+2. Na parte superior da página, selecione Canadá (Canada), pois o SKU NP940XMA-KB1CA é canadense, mesmo que esteja usando o notebook no Brasil.
 
     É possível que você **NÃO** encontre seu dispositivo se o país selecionado não corresponder à origem do aparelho.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_1.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_1.png)
 
 3. Selecione `Galaxy Book4 Edge` na primeira lista suspensa  
-    e o modelo específico do seu dispositivo na segunda lista.
+    e selecione exatamente `NP940XMA-KB1CA` na segunda lista.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_2.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_2.png)
 
 4. Clique no botão para selecionar o dispositivo. Você deverá ser redirecionado à página de downloads do seu modelo.  
-    No meu caso, o dispositivo era o [NP750XQA-KB1DE](https://www.samsung.com/global/galaxybooks-downloadcenter/model/?modelCode=NP750XQA-KB1DE&siteCode=de).
+    O [suporte oficial NP940XMA-KB1CA](https://www.samsung.com/ca/support/model/NP940XMA-KB1CA/) é a referência para este modelo. As capturas abaixo são ilustrativas, provenientes de outro SKU.
 
-5. Baixe o arquivo **Qualcomm - Windows Driver Pack**.
+5. Se estiver disponível para este SKU, baixe o **Qualcomm - Windows Driver Pack** ARM64. A disponibilidade do pacote não foi confirmada; se estiver ausente, utilize a exportação descrita abaixo. Não utilize o pacote do modelo alemão NP750XQA-KB1DE nem de outros SKUs.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_3.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_3.png)
 
 > [!CAUTION]  
-> **NÃO** baixe o *PE DriverPack*. Ele **NÃO** vai funcionar. Não perca seu tempo como eu perdi.
+> Não utilize o *PE DriverPack* como substituto do pacote completo de drivers do Windows. O tutorial original não obteve sucesso com ele; a compatibilidade neste SKU não foi testada.
 
 6. Extraia os drivers para `C:\WinIso\DriverPack`  
     <sup>Crie o diretório caso ele não exista</sup>
@@ -58,7 +58,7 @@ Este documento descreve como obter um pacote de drivers para seu dispositivo Sam
 
 Estas instruções devem ser executadas no dispositivo de destino antes da instalação e só são possíveis se você conseguir iniciar e utilizar o Windows nele. Em um dispositivo novo, basta avançar pela instalação padrão do Windows. Ainda é possível [utilizar uma conta offline](https://ss64.com/nt/syntax-oobe.html) no Windows 11 Home, do qual o script `oobe\bypassnro` foi removido.
 
-O *comando dism* de exportação encontrou 340 drivers no meu dispositivo de destino.
+A quantidade de drivers exportados varia de acordo com a instalação. O DISM exporta pacotes de terceiros do Driver Store, não aplicativos Samsung nem uma imagem de recuperação completa.
 
 1. Abra o *Prompt de Comando* como administrador.  
     Você pode clicar com o botão direito no menu Iniciar e selecionar `Terminal (Admin)` (Terminal — Administrador).
@@ -79,4 +79,12 @@ O *comando dism* de exportação encontrou 340 drivers no meu dispositivo de des
     dism /Online /Export-Driver /Destination:"C:\Drivers"
     ```
 
-4. Copie a pasta de drivers `C:\Drivers` para um local de backup, que também pode estar em um disco rígido externo ou pendrive.
+4. Copie a pasta de drivers `C:\Drivers` para um dispositivo externo antes de formatar. No computador usado para montar a ISO, copie seu conteúdo para `C:\WinIso\DriverPack`.
+
+5. Verifique se há arquivos INF nas subpastas e preserve toda a estrutura. Não misture pacotes de origem desconhecida. Para reinstalar os drivers exportados no Windows já iniciado, execute como administrador, se necessário:
+
+    ```bat
+    pnputil /add-driver "C:\Drivers\*.inf" /subdirs /install
+    ```
+
+6. Reinicie, execute o Windows Update e confira o Gerenciador de Dispositivos. Use o suporte Samsung Canadá para os aplicativos e firmware específicos do modelo.

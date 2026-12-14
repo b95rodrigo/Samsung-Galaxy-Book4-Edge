@@ -11,7 +11,7 @@ echo We assume you unpacked your Windows ISO to the Setup subdirectory
 echo.
 :has_7zip_program
 
-pushd %~dp0
+pushd "%~dp0" || exit /b 1
 set "ROOT_DIR=%cd%"
 popd
 
@@ -50,6 +50,9 @@ call:show "%UNPACK_PROGRAM%" x -y -o"%SETUP_DIR%" "%SOURCE_ISO%" || exit /b
 :check_setup_files
 call :requires_wim "sources\boot.wim" || exit /b
 call :requires_wim "sources\install.wim" || exit /b
+call :requires_wim "efi\boot\bootaa64.efi" || exit /b
+call :requires_wim "efi\microsoft\boot\efisys.bin" || exit /b
+dir /b /s "%DRIVER_PACK_DIR%\*.inf" >NUL 2>&1 || (echo No INF drivers found & exit /b 1)
 
 call :show dism /Unmount-Wim /MountDir:"%MOUNT_DIR%" /Discard
 call :show dism /Cleanup-Wim
@@ -60,16 +63,19 @@ call :try dism /Image:"%MOUNT_DIR%" /Add-Driver /Driver:"%DRIVER_PACK_DIR%" /Rec
 call :try dism /Unmount-Wim /MountDir:"%MOUNT_DIR%" /Commit || exit /b
 echo [+] Done
 
-for /f "tokens=2 delims=: " %%A in ('dism /Get-WimInfo /WimFile:"%SETUP_DIR%\sources\install.wim" ^| find /i "Index"') do (
+set "INSTALL_INDICES=0"
+for /f "tokens=2 delims=: " %%A in ('dism /English /Get-WimInfo /WimFile:"%SETUP_DIR%\sources\install.wim" ^| find /i "Index"') do (
     set /a INSTALL_INDICES += 1
 )
+
+if %INSTALL_INDICES% LEQ 0 (echo No installation image indices found & exit /b 1)
 
 echo [+] Adding drivers to 'sources\install.wim'...
 for /L %%J in (1, 1, %INSTALL_INDICES%) do (
     echo [+] ...for sources\install.wim /Index:%%J
-    dism /Mount-Wim /WimFile:"%SETUP_DIR%\sources\install.wim" /Index:%%J /MountDir:"%MOUNT_DIR%"
-    dism /Image:"%MOUNT_DIR%" /Add-Driver /Driver:"%DRIVER_PACK_DIR%" /Recurse
-    dism /Unmount-Wim /MountDir:"%MOUNT_DIR%" /Commit
+    call :try dism /Mount-Wim /WimFile:"%SETUP_DIR%\sources\install.wim" /Index:%%J /MountDir:"%MOUNT_DIR%" || exit /b
+    call :try dism /Image:"%MOUNT_DIR%" /Add-Driver /Driver:"%DRIVER_PACK_DIR%" /Recurse || exit /b
+    call :try dism /Unmount-Wim /MountDir:"%MOUNT_DIR%" /Commit || exit /b
 )
 
 echo [+] Splitting image 'sources\install.wim'...
@@ -79,7 +85,7 @@ echo [+] Done
 
 echo [+] Building ISO...
 if exist "%DESTINATION_ISO%" ( del /q "%DESTINATION_ISO%" >NUL )
-call :try oscdimg -u2 -b"%SETUP_DIR%\boot\etfsboot.com" -h "%SETUP_DIR%" "%DESTINATION_ISO%" || exit /b
+call :try oscdimg -m -o -u2 -udfver102 -pEF -e -b"%SETUP_DIR%\efi\microsoft\boot\efisys.bin" -h "%SETUP_DIR%" "%DESTINATION_ISO%" || exit /b
 
 exit /b 0
 

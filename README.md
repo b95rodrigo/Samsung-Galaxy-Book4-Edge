@@ -1,6 +1,24 @@
-# Samsung Galaxy Book4 Edge
+# Samsung Galaxy Book4 Edge 14″ — NP940XMA-KB1CA
 
-Este tutorial detalhado orienta você pelo trabalhoso processo de instalação do sistema operacional Windows em um [Samsung Galaxy Book4 Edge](https://www.samsung.com/us/computing/galaxy-books/galaxy-book4-edge/) equipado com o processador [Snapdragon X Plus](https://www.qualcomm.com/products/mobile/snapdragon/laptops-and-tablets/snapdragon-x-plus) (X1P-42-100). Este tutorial provavelmente também se aplica a dispositivos semelhantes com processadores de arquitetura ARM64.
+Guia em português do Brasil para reinstalar o Windows 11 ARM64 no Samsung Galaxy Book4 Edge 14″ (NP940XMA-KB1CA), versão canadense. Adaptado do tutorial original para Snapdragon X Plus. A instalação neste SKU ainda precisa de validação prática.
+
+## Especificações do modelo
+
+| Componente | Especificação |
+| --- | --- |
+| Modelo | NP940XMA-KB1CA (Canadá) |
+| Processador | Snapdragon X Elite X1E-80-100, 12 núcleos, até 3,4 GHz e boost de até 4,0 GHz |
+| Arquitetura | ARM64 |
+| GPU / NPU | Qualcomm Adreno / Hexagon |
+| Memória | 16 GB LPDDR5X integrada |
+| Armazenamento | 512 GB eUFS |
+| Tela | 14″ Dynamic AMOLED 2X, 2880 × 1800, touch |
+| Portas | 2 USB4 (USB-C), HDMI 2.1 e áudio de 3,5 mm |
+| Rede | Wi-Fi 7 e Bluetooth 5.3 |
+| Teclado | Canadense bilíngue (inglês/francês) |
+| Sistema de fábrica | Windows 11 Home ARM64 |
+
+Fontes: [ficha técnica Samsung Canadá](https://www.samsung.com/ca/business/computers/galaxy-book/galaxy-book4-edge-14-inch-x-elite-80-16gb-512gb-np940xma-kb1ca/) e [suporte oficial do modelo](https://www.samsung.com/ca/support/model/NP940XMA-KB1CA/).
 
 > [!IMPORTANT]  
 > Se você estiver procurando a edição anterior deste tutorial, ou seja, a primeira edição,
@@ -10,9 +28,9 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
 
 ## Requisitos
 
-- Um computador funcional com Windows ou uma máquina virtual com Windows
+- Um computador funcional com Windows 11 x64 para preparar a mídia (o uso das ferramentas no próprio ARM64 ainda não foi testado neste projeto)
 
-- 1 pendrive com capacidade mínima de 8 GB
+- 1 pendrive de 16 GB ou mais (32 GB recomendado), USB-C ou com adaptador de dados
 
 - [Mídia de instalação do Windows](WINDOWS.md)
 
@@ -21,18 +39,27 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
 - [Windows Assessment and Deployment Kit](ADK.md) (Windows ADK)  
 
 - [Rufus](https://rufus.ie/en/) para criar um pendrive inicializável  
-    <sup>Isso é opcional, e o [Ventoy](https://www.ventoy.net/en/index.html) **não** funciona</sup>
+    <sup>Opcional; a cópia manual em FAT32 é uma alternativa. O Ventoy não foi homologado neste SKU.</sup>
 
 > [!CAUTION]  
-> Você precisa conseguir conectar o pendrive à porta USB-C localizada no lado esquerdo do dispositivo. Para isso, é possível utilizar um adaptador USB-A para USB-C. A porta USB-A localizada no lado direito do notebook não funcionará (embora seja possível contornar a janela inicial de problemas com drivers instalando literalmente qualquer driver, esse procedimento apresenta sérios problemas e não é recomendado).
+> O modelo NP940XMA-KB1CA de 14″ possui duas portas USB4 (USB-C), sem USB-A integrada. Utilize um pendrive USB-C ou adaptador USB-A para USB-C com suporte a dados. Mantenha o carregador na outra porta; se a mídia não for reconhecida, teste a outra porta ou outro adaptador.
+
+## Antes de formatar
+
+> [!CAUTION]
+> Faça backup dos arquivos pessoais, exporte os drivers conforme [DRIVERS.md](DRIVERS.md) e guarde a chave de recuperação da criptografia de dispositivo/BitLocker fora do notebook. Excluir partições pode eliminar a recuperação de fábrica. Se disponível, avalie o Samsung Recovery antes de optar por instalação limpa.
+
+- Confira a edição e a ativação em Configurações > Sistema > Ativação. Reinstale a edição licenciada (Home de fábrica).
+- Confirme o código NP940XMA-KB1CA no produto da placa base em `msinfo32`.
+- Utilize uma ISO oficial ARM64 em Português (Brasil). Na instalação, escolha o layout que corresponde às teclas físicas do teclado canadense; idioma de exibição e layout são independentes.
 
 ## Criar um pendrive inicializável
 
 > [!TIP]  
-> Criei um script Batch para automatizar todo este processo. Ele adiciona os drivers ao arquivo `boot.wim` e a todas as imagens do Windows dentro de `install.wim`. Se você instalou o [7-Zip](https://www.7-zip.org) no diretório padrão, ele também extrairá os arquivos da ISO de origem. Mais informações podem ser encontradas no documento [SCRIPT.md](SCRIPT.md).
+> O repositório inclui um script Batch para automatizar este processo. Ele adiciona os drivers ao arquivo `boot.wim` e a todas as imagens do Windows dentro de `install.wim`. Se você instalou o [7-Zip](https://www.7-zip.org) no diretório padrão, ele também extrairá os arquivos da ISO de origem. Mais informações podem ser encontradas no documento [SCRIPT.md](SCRIPT.md).
 
 1. Crie o diretório `C:\WinIso`  
-    <sup>O local *não* importa, mas você precisa de pelo menos 20 GB de espaço livre</sup>
+    <sup>Os comandos usam este caminho; reserve pelo menos 30 GB livres, preferencialmente 40 GB</sup>
 
 2. Crie os subdiretórios `DriverPack`, `Setup` e `Mount` dentro de `C:\WinIso`
 
@@ -40,7 +67,7 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
     <sup>A estrutura de diretórios dentro desse subdiretório não importa</sup>
 
 4. Copie o conteúdo da sua [ISO do Windows](WINDOWS.md) para `C:\WinIso\Setup`  
-    <sup>Dentro do subdiretório, você deverá encontrar, por exemplo, `sources\install.wim`</sup>
+    <sup>Confira `sources\install.wim`, `sources\boot.wim` e `EFI\BOOT\BOOTAA64.EFI`. Não utilize mídia x64.</sup>
 
 5. Inicie `Deployment and Imaging Tools Environment` (Ambiente de Ferramentas de Implantação e Imagem) como administrador  
     <sup>Você deverá encontrá-lo no menu Iniciar</sup>
@@ -66,22 +93,22 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
     <sup>Você precisará do índice para a próxima etapa</sup>
     
     ```bat
-    dism /Get-WimInfo /WimFile:"C:\WinIso\Setup\sources\install.wim"
+    dism /English /Get-WimInfo /WimFile:"C:\WinIso\Setup\sources\install.wim"
     ```
 
     Esse comando deverá retornar uma saída semelhante a esta:
 
     ```
     Index : 1
-    Name : Windows 11 Enterprise LTSC
-    Description : Windows 11 Enterprise LTSC
+    Name : Windows 11 Home
+    Description : Windows 11 Home
     Size : 20.666.349.645 bytes
     ```
 
 8. Adicione os drivers às imagens do Windows dentro de `sources\install.wim`  
     <sup>Você pode adicionar drivers a todos os índices, sem limitação</sup>
 
-    Certifique-se de substituir `/Index:1` pelo índice da imagem do Windows que deseja atualizar.
+    Substitua `/Index:1` pelo índice real da edição licenciada (o exemplo acima é ilustrativo). Confirme também a arquitetura ARM64 na saída detalhada de DISM com `/Index:N`.
 
     ```bat
     dism /Mount-Wim /WimFile:"C:\WinIso\Setup\sources\install.wim" /Index:1 /MountDir:"C:\WinIso\Mount"
@@ -94,8 +121,7 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
 9. Divida o arquivo `sources\install.wim` em vários arquivos `sources\install<N>.swm`  
     <sup>Adicionar drivers ao install.wim pode facilmente ultrapassar o limite de 4 GB por arquivo do FAT32</sup>
 
-    Você também deverá excluir o arquivo `install.wim` original após essa operação, pois, caso contrário,
-    ele será incluído na imagem final.
+    Exclua o arquivo `install.wim` original somente após o DISM concluir a divisão com sucesso e confirmar a presença de `install*.swm`.
 
     ```bat
     dism /Split-Image /ImageFile:"C:\WinIso\Setup\sources\install.wim" /SWMFile:"C:\WinIso\Setup\sources\install.swm" /FileSize:3800
@@ -103,10 +129,12 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
     del /s "C:\WinIso\Setup\sources\install.wim"
     ```
 
-10. Recrie a ISO
+10. Recrie a ISO UEFI (opcional se copiar diretamente a pasta Setup ao pendrive)
+
+    Confirme que `efi\microsoft\boot\efisys.bin` existe na mídia ARM64 original; caso contrário, utilize a cópia manual. Consulte as [opções do Oscdimg](https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/oscdimg-command-line-options?view=windows-11).
 
     ```bat
-    oscdimg -u2 -b"C:\WinIso\Setup\boot\etfsboot.com" -h "C:\WinIso\Setup" "C:\WinIso\Windows.iso"
+    oscdimg -m -o -u2 -udfver102 -pEF -e -b"C:\WinIso\Setup\efi\microsoft\boot\efisys.bin" -h "C:\WinIso\Setup" "C:\WinIso\Windows.iso"
     ```
 
 11. Grave a ISO
@@ -132,7 +160,7 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
 2. Conecte o pendrive e outros dispositivos opcionais, como teclado e mouse
 
 > [!CAUTION]  
-> Você precisa conseguir conectar o pendrive à porta USB-C localizada no lado esquerdo do dispositivo. Para isso, é possível utilizar um adaptador USB-A para USB-C. A porta USB-A localizada no lado direito do notebook não funcionará (embora seja possível contornar a janela inicial de problemas com drivers instalando literalmente qualquer driver, esse procedimento apresenta sérios problemas e não é recomendado).
+> O modelo NP940XMA-KB1CA de 14″ possui duas portas USB4 (USB-C), sem USB-A integrada. Utilize um pendrive USB-C ou adaptador USB-A para USB-C com suporte a dados. Mantenha o carregador na outra porta; se a mídia não for reconhecida, teste a outra porta ou outro adaptador.
 
 3. Ligue o computador e acesse o menu UEFI/BIOS pressionando repetidamente a tecla F2 quando aparecer o logotipo de inicialização da Samsung
 
@@ -153,16 +181,15 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
 > - Selecione `UEFI Firmware Settings` (Configurações de Firmware UEFI) e pressione Enter.
 > - Pressione Enter novamente para reiniciar
 
-4. Uma vez no menu UEFI, desative a Inicialização Segura (Secure Boot) e configure o pendrive como primeira opção de inicialização:
+4. No menu UEFI, configure o pendrive ARM64 como primeira opção de inicialização. Mantenha o Secure Boot ativado inicialmente:
 
     - Acesse o menu `Boot`
-    - **Desative** a opção Secure Boot Control
     - Clique em `Boot Device Priority >`
-    - Selecione seu pendrive WinPE ao lado de `Boot Option #1`
+    - Selecione seu pendrive de instalação ARM64 ao lado de `Boot Option #1`
     - Clique no botão *Save* (Salvar) à direita
     - Confirme as alterações clicando em *OK*
 
-5. O dispositivo deverá iniciar o instalador do Windows
+5. O dispositivo deverá iniciar o instalador do Windows. Se houver erro de assinatura, recrie a mídia com ISO oficial atualizada e drivers assinados. Se desativar Secure Boot temporariamente para diagnóstico, tenha a chave de recuperação do BitLocker e reative-o depois.
 
 6. Se tudo tiver ocorrido corretamente, o instalador não solicitará drivers adicionais e pedirá que você selecione o idioma e o layout do teclado
 
@@ -171,6 +198,13 @@ Este tutorial detalhado orienta você pelo trabalhoso processo de instalação d
 8. Prossiga com a instalação e certifique-se de selecionar a imagem/edição com os drivers pré-instalados
 
 9. Concluído
+
+## Após instalar o Windows
+
+1. Execute o Windows Update, inclusive as atualizações opcionais de drivers pertinentes ao modelo.
+2. Consulte o [suporte Samsung Canadá](https://www.samsung.com/ca/support/model/NP940XMA-KB1CA/) e instale Samsung Settings e Samsung Update, quando disponíveis para ARM64.
+3. Confira o Gerenciador de Dispositivos e teste Wi-Fi, Bluetooth, áudio, webcam, leitor de digitais, tela touch, brilho, suspensão, carregamento, HDMI e USB4.
+4. Confirme a ativação do Windows e a configuração de segurança. Não considere o processo homologado antes desses testes.
 
 ## Solução de problemas
 

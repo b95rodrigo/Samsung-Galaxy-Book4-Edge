@@ -1,4 +1,4 @@
-# Recriar o Windows.iso com o pacote de drivers
+# Recriar o Windows.iso ARM64 — NP940XMA-KB1CA
 
 Este documento descreve como utilizar o script Batch [rebuild-iso-with-drivers.cmd](rebuild-iso-with-drivers.cmd) incluído para recriar um arquivo Windows.iso com drivers pré-instalados e, em seguida, gravá-lo em um pendrive.
 
@@ -7,8 +7,10 @@ Este documento descreve como utilizar o script Batch [rebuild-iso-with-drivers.c
 
 ## Criar um pendrive inicializável
 
+Utilize a ISO oficial ARM64 em PT-BR e o pacote de drivers do SKU canadense, preferencialmente exportado do próprio notebook. O script exige arquivos WIM e os arquivos de boot UEFI ARM64 da ISO original. Execute no Ambiente de Ferramentas de Implantação e Imagem em um Windows x64. O script não foi executado em hardware real neste projeto.
+
 1. Crie o diretório `C:\WinIso`  
-    <sup>O local *não* importa, mas você precisa de pelo menos 20 GB de espaço livre</sup>
+    <sup>Use este caminho para seguir os exemplos; reserve 30 GB livres ou mais</sup>
 
 2. Crie os subdiretórios `DriverPack` e `Setup` dentro de `C:\WinIso`
 
@@ -36,7 +38,7 @@ Este documento descreve como utilizar o script Batch [rebuild-iso-with-drivers.c
     cd /d C:\WinIso
     ```
 
-8. Execute `rebuild-iso-with-drivers.cmd` e aguarde a conclusão
+8. Execute `rebuild-iso-with-drivers.cmd` e confira se concluiu sem erros. O script verifica os arquivos de boot ARM64, usa saída DISM em inglês para identificar os índices em qualquer idioma e cria uma ISO UEFI. Se o arquivo `efisys.bin` estiver ausente, utilize o fluxo manual com a mídia ARM64 original.
 
 > [!CAUTION]  
 > Se o script falhar, recrie o subdiretório `Setup` para realizar uma reconstrução limpa. Isso não é necessário se você utilizar `Source.iso` em conjunto com o `7-Zip`.
