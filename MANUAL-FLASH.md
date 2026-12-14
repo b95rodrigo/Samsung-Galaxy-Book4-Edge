@@ -60,7 +60,7 @@ Use um pendrive USB-C (ou adaptador de dados), de 16 GB ou mais. O notebook util
 
     2. Copie todos os arquivos da unidade montada para o pendrive.
 
-- Utilizando o [7-Zip](https://www.7-zip.org):
+- Utilizando o [7-Zip](https://7zip.rnbastos.com/):
 
     1. Abra o arquivo Windows.iso utilizando o Gerenciador de Arquivos do 7-Zip.
 

@@ -18,13 +18,20 @@ Guia em português do Brasil para reinstalar o Windows 11 ARM64 no Samsung Galax
 | Teclado | Canadense bilíngue (inglês/francês) |
 | Sistema de fábrica | Windows 11 Home ARM64 |
 
-Fontes: [ficha técnica Samsung Canadá](https://www.samsung.com/ca/business/computers/galaxy-book/galaxy-book4-edge-14-inch-x-elite-80-16gb-512gb-np940xma-kb1ca/) e [suporte oficial do modelo](https://www.samsung.com/ca/support/model/NP940XMA-KB1CA/).
+Fontes: [ficha técnica Samsung Canadá (francês)](https://www.samsung.com/ca_fr/business/computers/galaxy-book/galaxy-book4-edge-14-inch-x-elite-80-16gb-512gb-np940xma-kb1ca/) e [suporte oficial do modelo (francês canadense)](https://www.samsung.com/ca_fr/support/model/NP940XMA-KB1CA/).
 
 > [!IMPORTANT]  
 > Se você estiver procurando a edição anterior deste tutorial, ou seja, a primeira edição,
 > que exigia dois pendrives e uma configuração do WinPE, acesse a [branch winpe](../../tree/winpe).
 
 > ESTE TUTORIAL É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU IMPLÍCITA, INCLUINDO, SEM LIMITAÇÃO, AS GARANTIAS DE COMERCIABILIDADE, ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA E NÃO VIOLAÇÃO DE DIREITOS. EM NENHUMA CIRCUNSTÂNCIA OS AUTORES OU TITULARES DOS DIREITOS AUTORAIS SERÃO RESPONSÁVEIS POR QUALQUER RECLAMAÇÃO, DANO OU OUTRA RESPONSABILIDADE, SEJA EM AÇÃO CONTRATUAL, EXTRACONTRATUAL OU DE OUTRA NATUREZA, DECORRENTE DESTE TUTORIAL, DE SEU USO OU DE OUTRAS INTERAÇÕES COM ELE, OU A ELES RELACIONADA.
+
+## Idioma e região dos links
+
+As ferramentas e os documentos gerais são vinculados à versão em português do Brasil quando disponível. Para suporte, firmware, drivers e especificações deste SKU, utilize o Canadá em francês (Canada/French, `ca_fr`), e não a França nem o Brasil. Quando não houver uma versão localizada verificável, mantenha o endereço original do fornecedor.
+
+- [Central de drivers Samsung — Canadá (francês)](https://www.samsung.com/global/galaxybooks-downloadcenter/?siteCode=ca_fr)
+- [Suporte e manuais NP940XMA-KB1CA — Canadá (francês)](https://www.samsung.com/ca_fr/support/model/NP940XMA-KB1CA/)
 
 ## Requisitos
 
@@ -38,7 +45,7 @@ Fontes: [ficha técnica Samsung Canadá](https://www.samsung.com/ca/business/com
 
 - [Windows Assessment and Deployment Kit](ADK.md) (Windows ADK)  
 
-- [Rufus](https://rufus.ie/en/) para criar um pendrive inicializável  
+- [Rufus](https://rufus.ie/pt_BR/) para criar um pendrive inicializável  
     <sup>Opcional; a cópia manual em FAT32 é uma alternativa. O Ventoy não foi homologado neste SKU.</sup>
 
 > [!CAUTION]  
@@ -56,7 +63,7 @@ Fontes: [ficha técnica Samsung Canadá](https://www.samsung.com/ca/business/com
 ## Criar um pendrive inicializável
 
 > [!TIP]  
-> O repositório inclui um script Batch para automatizar este processo. Ele adiciona os drivers ao arquivo `boot.wim` e a todas as imagens do Windows dentro de `install.wim`. Se você instalou o [7-Zip](https://www.7-zip.org) no diretório padrão, ele também extrairá os arquivos da ISO de origem. Mais informações podem ser encontradas no documento [SCRIPT.md](SCRIPT.md).
+> O repositório inclui um script Batch para automatizar este processo. Ele adiciona os drivers ao arquivo `boot.wim` e a todas as imagens do Windows dentro de `install.wim`. Se você instalou o [7-Zip](https://7zip.rnbastos.com/) no diretório padrão, ele também extrairá os arquivos da ISO de origem. Mais informações podem ser encontradas no documento [SCRIPT.md](SCRIPT.md).
 
 1. Crie o diretório `C:\WinIso`  
     <sup>Os comandos usam este caminho; reserve pelo menos 30 GB livres, preferencialmente 40 GB</sup>
@@ -139,7 +146,7 @@ Fontes: [ficha técnica Samsung Canadá](https://www.samsung.com/ca/business/com
 
 11. Grave a ISO
 
-    Não é obrigatório utilizar o [Rufus](https://rufus.ie/en/). Você também pode tentar gravar o pendrive manualmente, utilizando o diskpart e copiando os arquivos. Consulte [este manual](MANUAL-FLASH.md) para conhecer as etapas.
+    Não é obrigatório utilizar o [Rufus](https://rufus.ie/pt_BR/). Você também pode tentar gravar o pendrive manualmente, utilizando o diskpart e copiando os arquivos. Consulte [este manual](MANUAL-FLASH.md) para conhecer as etapas.
 
     1. Abra o Rufus
     2. Clique em `SELECT` (Selecionar) e abra `C:\WinIso\Windows.iso`
@@ -202,7 +209,7 @@ Fontes: [ficha técnica Samsung Canadá](https://www.samsung.com/ca/business/com
 ## Após instalar o Windows
 
 1. Execute o Windows Update, inclusive as atualizações opcionais de drivers pertinentes ao modelo.
-2. Consulte o [suporte Samsung Canadá](https://www.samsung.com/ca/support/model/NP940XMA-KB1CA/) e instale Samsung Settings e Samsung Update, quando disponíveis para ARM64.
+2. Consulte o [suporte Samsung Canadá (francês)](https://www.samsung.com/ca_fr/support/model/NP940XMA-KB1CA/) e instale Samsung Settings e Samsung Update, quando disponíveis para ARM64.
 3. Confira o Gerenciador de Dispositivos e teste Wi-Fi, Bluetooth, áudio, webcam, leitor de digitais, tela touch, brilho, suspensão, carregamento, HDMI e USB4.
 4. Confirme a ativação do Windows e a configuração de segurança. Não considere o processo homologado antes desses testes.
 

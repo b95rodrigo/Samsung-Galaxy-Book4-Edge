@@ -23,23 +23,23 @@ Este documento descreve como obter um pacote de drivers para seu dispositivo Sam
 
 ## Usar o pacote de drivers da Qualcomm
 
-1. Acesse a [Central de Downloads dos Samsung Galaxy Books](https://www.samsung.com/global/galaxybooks-downloadcenter/).
+1. Acesse a [Central de Downloads dos Samsung Galaxy Books — Canadá (francês)](https://www.samsung.com/global/galaxybooks-downloadcenter/?siteCode=ca_fr).
 
-2. Na parte superior da página, selecione Canadá (Canada), pois o SKU NP940XMA-KB1CA é canadense, mesmo que esteja usando o notebook no Brasil.
+2. O link já abre na região Canada/French (`ca_fr`). Confirme essa opção no seletor de país, mesmo que esteja usando o notebook no Brasil. Não selecione France/French, pois o SKU do notebook pertence ao Canadá.
 
     É possível que você **NÃO** encontre seu dispositivo se o país selecionado não corresponder à origem do aparelho.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_1.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_1.png)
 
 3. Selecione `Galaxy Book4 Edge` na primeira lista suspensa  
-    e selecione exatamente `NP940XMA-KB1CA` na segunda lista.
+    e selecione exatamente `NP940XMA-KB1CA` na segunda lista, ou pesquise diretamente pelo código. Na interface francesa, procure *Sélectionnez votre produit*.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_2.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_2.png)
 
 4. Clique no botão para selecionar o dispositivo. Você deverá ser redirecionado à página de downloads do seu modelo.  
-    O [suporte oficial NP940XMA-KB1CA](https://www.samsung.com/ca/support/model/NP940XMA-KB1CA/) é a referência para este modelo. As capturas abaixo são ilustrativas, provenientes de outro SKU.
+    O [suporte oficial NP940XMA-KB1CA — Canadá (francês)](https://www.samsung.com/ca_fr/support/model/NP940XMA-KB1CA/) é a referência para este modelo. As capturas abaixo são ilustrativas, provenientes de outro SKU.
 
-5. Se estiver disponível para este SKU, baixe o **Qualcomm - Windows Driver Pack** ARM64. A disponibilidade do pacote não foi confirmada; se estiver ausente, utilize a exportação descrita abaixo. Não utilize o pacote do modelo alemão NP750XQA-KB1DE nem de outros SKUs.
+5. Se estiver disponível para este SKU, baixe o **Qualcomm - Windows Driver Pack** ARM64. A página da central francófona foi verificada, mas o endereço direto do pacote deste SKU não pôde ser confirmado; se estiver ausente, utilize a exportação descrita abaixo. Na interface, procure a categoria de pilotes/drivers. Não utilize o pacote do modelo alemão NP750XQA-KB1DE nem de outros SKUs.
 
     [<img src="./images/driver_pack/DownloadCenter_Step_3.png" width="60%" />](./images/driver_pack/DownloadCenter_Step_3.png)
 
@@ -56,7 +56,7 @@ Este documento descreve como obter um pacote de drivers para seu dispositivo Sam
 
 ## Criar um pacote de drivers manualmente
 
-Estas instruções devem ser executadas no dispositivo de destino antes da instalação e só são possíveis se você conseguir iniciar e utilizar o Windows nele. Em um dispositivo novo, basta avançar pela instalação padrão do Windows. Ainda é possível [utilizar uma conta offline](https://ss64.com/nt/syntax-oobe.html) no Windows 11 Home, do qual o script `oobe\bypassnro` foi removido.
+Estas instruções devem ser executadas no dispositivo de destino antes da instalação e só são possíveis se você conseguir iniciar e utilizar o Windows nele. Em um dispositivo novo, basta avançar pela instalação padrão do Windows. Ainda é possível utilizar uma conta offline, quando a versão e a configuração permitirem no Windows 11 Home, do qual o script `oobe\bypassnro` foi removido.
 
 A quantidade de drivers exportados varia de acordo com a instalação. O DISM exporta pacotes de terceiros do Driver Store, não aplicativos Samsung nem uma imagem de recuperação completa.
 

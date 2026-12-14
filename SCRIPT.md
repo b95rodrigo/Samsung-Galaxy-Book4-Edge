@@ -3,7 +3,7 @@
 Este documento descreve como utilizar o script Batch [rebuild-iso-with-drivers.cmd](rebuild-iso-with-drivers.cmd) incluído para recriar um arquivo Windows.iso com drivers pré-instalados e, em seguida, gravá-lo em um pendrive.
 
 > [!TIP]  
-> Se você tiver o [7-Zip](https://www.7-zip.org) instalado, também poderá deixar que o script extraia os arquivos, colocando a ISO no diretório raiz, ao lado do script: `C:\WinIso\Source.iso`. Assim, não será necessário extrair a ISO manualmente. Observe que o script excluirá primeiro o subdiretório `Setup`.
+> Se você tiver o [7-Zip](https://7zip.rnbastos.com/) instalado, também poderá deixar que o script extraia os arquivos, colocando a ISO no diretório raiz, ao lado do script: `C:\WinIso\Source.iso`. Assim, não será necessário extrair a ISO manualmente. Observe que o script excluirá primeiro o subdiretório `Setup`.
 
 ## Criar um pendrive inicializável
 
@@ -45,7 +45,7 @@ Utilize a ISO oficial ARM64 em PT-BR e o pacote de drivers do SKU canadense, pre
 
 9. Grave a ISO
 
-    Não é obrigatório utilizar o [Rufus](https://rufus.ie/en/). Você também pode tentar gravar o pendrive manualmente, utilizando o diskpart e copiando os arquivos. Consulte [este manual](MANUAL-FLASH.md) para conhecer as etapas.
+    Não é obrigatório utilizar o [Rufus](https://rufus.ie/pt_BR/). Você também pode tentar gravar o pendrive manualmente, utilizando o diskpart e copiando os arquivos. Consulte [este manual](MANUAL-FLASH.md) para conhecer as etapas.
 
     1. Abra o Rufus
     2. Clique em `SELECT` (Selecionar) e abra `C:\WinIso\Windows.iso`

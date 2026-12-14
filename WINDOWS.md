@@ -4,6 +4,8 @@ Para o Samsung Galaxy Book4 Edge 14″ (NP940XMA-KB1CA), use uma ISO ARM64 (AArc
 
 ## Baixar uma ISO do Windows
 
+Os links oficiais da Microsoft abrem em PT-BR. No UUP dump, selecione **Português (Brasil)** no seletor de idioma da interface, se disponível, e selecione **Português (Brasil)** também ao configurar a ISO. Não foi confirmado um parâmetro de URL que force a tradução da interface; por isso, os links oficiais do serviço foram preservados.
+
 > [!TIP]  
 > Prefira a ISO ARM64 oficial da Microsoft, em Português (Brasil), de uma versão estável. Uma chave genérica não concede licença de outra edição. As fontes alternativas abaixo são apenas referências históricas e não foram homologadas neste modelo.
 
@@ -28,10 +30,10 @@ Para o Samsung Galaxy Book4 Edge 14″ (NP940XMA-KB1CA), use uma ISO ARM64 (AArc
 - [UUP dump: Build mais recente do canal Beta](https://uupdump.net/fetchupd.php?arch=arm64&ring=wis)  
     <sup>Builds confiáveis com a maioria dos recursos futuros disponíveis. Ideais para quem deseja adotá-los antecipadamente.</sup>
 
-- [UUP dump: Build mais recente do canal Dev](https://uupdump.net/fetchupd.php?arch=arm64&ring=wif)  
+- [UUP dump: Build mais recente do canal Experimental](https://uupdump.net/fetchupd.php?arch=arm64&ring=dev)  
     <sup>Builds um pouco menos confiáveis, com novas ideias e recursos previstos para o longo prazo. Ideais para entusiastas.</sup>
 
-- [UUP dump: Build mais recente do canal Canary](https://uupdump.net/fetchupd.php?arch=arm64&ring=canary)  
+- [UUP dump: Build mais recente do canal Future Platforms](https://uupdump.net/fetchupd.php?arch=arm64&ring=dev&targetRelease=-1)  
     <sup>Builds um pouco instáveis, com as alterações mais recentes da plataforma e recursos em estágio inicial. Ideais para usuários altamente técnicos.</sup>
 
 - [archive.isdn.network](https://archive.isdn.network/artifacts/)  
@@ -46,6 +48,8 @@ Após extrair, confira `EFI\BOOT\BOOTAA64.EFI` e `sources\boot.wim`. O procedime
 
 ## Extrair os arquivos de uma ISO do Windows
 
+A página do 7-Zip em PT-BR é a tradução indicada pelo [site oficial](https://www.7-zip.org/). Para confirmar a versão mais recente do instalador ARM64, consulte também o site oficial.
+
 - Utilizando o Explorador de Arquivos do Windows:
 
     1. Monte o arquivo Windows.iso utilizando o Explorador de Arquivos.
@@ -54,7 +58,7 @@ Após extrair, confira `EFI\BOOT\BOOTAA64.EFI` e `sources\boot.wim`. O procedime
 
     2. Copie todos os arquivos da unidade montada para o diretório de destino.
 
-- Utilizando o [7-Zip](https://www.7-zip.org):
+- Utilizando o [7-Zip](https://7zip.rnbastos.com/):
 
     1. Abra o arquivo Windows.iso utilizando o Gerenciador de Arquivos do 7-Zip.
 
